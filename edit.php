@@ -1,7 +1,7 @@
 <?php
 include 'koneksi.php';
 
-$id = $_GET['id'];
+$id = isset($_GET['id']) ? $_GET['id'] : 0;
 $data = mysqli_query($conn, "SELECT * FROM siswa WHERE id=$id");
 $row = mysqli_fetch_assoc($data);
 
@@ -20,21 +20,41 @@ if (isset($_POST['submit'])) {
     header("Location: index.php");
 }
 ?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Data Siswa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-<h2>Edit Data Siswa</h2>
+<div class="content">
+    <div class="card-edit">
+        <h2>Edit Data Siswa</h2>
 
-<form method="POST">
-    <label>Nama:</label><br>
-    <input type="text" name="nama" value="<?= $row['nama']; ?>" required><br><br>
+        <form method="POST">
+            
+            <div class="form-group">
+                <label>Nama</label>
+                <input type="text" name="nama" value="<?= $row['nama']; ?>" required>
+            </div>
 
-    <label>Kelas:</label><br>
-    <input type="text" name="kelas" value="<?= $row['kelas']; ?>" required><br><br>
+            <div class="form-group">
+                <label>Kelas</label>
+                <input type="text" name="kelas" value="<?= $row['kelas']; ?>" required>
+            </div>
 
-    <label>Alamat:</label><br>
-    <textarea name="alamat" required><?= $row['alamat']; ?></textarea><br><br>
+            <div class="form-group">
+                <label>Alamat</label>
+                <textarea name="alamat" required><?= $row['alamat']; ?></textarea>
+            </div>
 
-    <button type="submit" name="submit">Update</button>
-</form>
+            <button type="submit" name="submit" class="btn">Update</button>
+            <a href="index.php" class="btn-back">Kembali</a>
 
-<br>
-<a href="index.php">← Kembali</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
