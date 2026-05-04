@@ -8,24 +8,43 @@ if (isset($_POST['submit'])) {
 
     mysqli_query($conn, "INSERT INTO siswa VALUES (NULL, '$nama', '$kelas', '$alamat')");
 
-    header("Location: index.php");
+    header("Location: data_siswa.php");
 }
 ?>
+<div class="container">
 
-<h2>Tambah Data Siswa</h2>
+<?php include 'sidebar.php'; ?>
 
-<form method="POST">
-    <label>Nama:</label><br>
-    <input type="text" name="nama" required><br><br>
+<div class="content">
 
-    <label>Kelas:</label><br>
-    <input type="text" name="kelas" required><br><br>
+<?php 
+$judul = "Tambah Data";
+include 'header.php'; 
+?>
+<div class="content">
+    <div class="card-tambah">
+        <h2>Tambah Data Siswa</h2>
 
-    <label>Alamat:</label><br>
-    <textarea name="alamat" required></textarea><br><br>
+        <form method="POST">
 
-    <button type="submit" name="submit">Simpan</button>
-</form>
+            <div class="form-group">
+                <label>Nama</label>
+                <input type="text" name="nama" required>
+            </div>
 
-<br>
-<a href="index.php">← Kembali</a>
+            <div class="form-group">
+                <label>Kelas</label>
+                <input type="text" name="kelas" required>
+            </div>
+
+            <div class="form-group">
+                <label>Alamat</label>
+                <textarea name="alamat" required></textarea>
+            </div>
+
+            <button type="submit" name="submit" class="btn-simpan">Simpan</button>
+            <a href="data_siswa.php" class="btn-kembali">Kembali</a>
+
+        </form>
+    </div>
+</div>

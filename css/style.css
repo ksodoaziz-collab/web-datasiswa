@@ -205,13 +205,15 @@ table tr:nth-child(even) {
     cursor: pointer;
 }
 
-/* BUTTON */
 .btn-tambah {
-    background: #00b894;
+    background: #10b981;
     color: white;
-    padding: 8px 12px;
-    border-radius: 6px;
+    padding: 8px 16px; /* kecilkan padding */
+    border-radius: 8px;
     text-decoration: none;
+    font-size: 14px;
+    display: inline-block; /* penting */
+    width: auto; /* supaya tidak melebar */
 }
 
 .btn-edit {
@@ -264,16 +266,29 @@ button {
 }
 
 .content {
-    padding: 20px;
+     .content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
 }
 
 .card-edit {
   
-    background: #fff;
-    padding: 25px;
+     background: #fff;
+    padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
 
+    width: 100%;
+    max-width: 500px;   /* ⬅️ ini kunci utama */
+    
+    margin: 40px auto;  /* ⬅️ biar ke tengah */
+}
+
+.card-edit:hover {
+    transform: translateY(-3px);
+    transition: 0.3s;
 }
 
 .card-edit h2 {
@@ -294,13 +309,12 @@ button {
 .form-group textarea {
     width: 100%;
     padding: 10px;
+    border-radius: 8px;
     border: 1px solid #ccc;
-    border-radius: 6px;
 }
 
 textarea {
-    resize: none;
-    height: 80px;
+    height: 90px;
 }
 
 .btn {
@@ -318,4 +332,123 @@ textarea {
     background: #ccc;
     padding: 10px 15px;
     border-radius: 6px;
+}
+.btn-update {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #28a745;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-update:hover {
+    opacity: 0.8;
+}
+.btn-kembali {
+    background: #ccc;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: black;
+    margin-left: 10px;
+}
+
+/* ===== TAMBAH DATA ===== */
+
+.card-tambah {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    height: 90px;
+}
+
+/* tombol simpan */
+.btn-simpan {
+    background: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-simpan:hover {
+    opacity: 0.8;
+}
+
+/* tombol kembali */
+.btn-kembali {
+    background: #ccc;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: black;
+    margin-left: 10px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+/* ===== TOP BAR FLEX (RAPI) ===== */
+.top-bar-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* SEARCH GROUP */
+.search-group {
+    display: flex;
+    gap: 10px;
+}
+
+.search-group input {
+    padding: 8px;
+    width: 220px;
+}
+
+.search-group button {
+    padding: 8px 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* BUTTON TAMBAH */
+.btn-tambah {
+    background: #10b981;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-tambah:hover {
+    background: #059669;
 }

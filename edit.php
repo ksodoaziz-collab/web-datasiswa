@@ -17,7 +17,7 @@ if (isset($_POST['submit'])) {
         WHERE id=$id
     ");
 
-    header("Location: index.php");
+    header("Location: data_siswa.php");
 }
 ?>
 <!DOCTYPE html>
@@ -28,6 +28,16 @@ if (isset($_POST['submit'])) {
 </head>
 <body>
 
+<div class="container">
+
+<?php include 'sidebar.php'; ?>
+
+<div class="content">
+
+<?php 
+$judul = "Edit Data";
+include 'header.php'; 
+?>
 <div class="content">
     <div class="card-edit">
         <h2>Edit Data Siswa</h2>
@@ -49,9 +59,8 @@ if (isset($_POST['submit'])) {
                 <textarea name="alamat" required><?= $row['alamat']; ?></textarea>
             </div>
 
-            <button type="submit" name="submit" class="btn">Update</button>
-            <a href="index.php" class="btn-back">Kembali</a>
-
+<button type="submit" name="submit" class="btn-update">Update</button>
+<a href="index.php" class="btn-kembali">Kembali</a>
         </form>
     </div>
 </div>

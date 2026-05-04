@@ -31,28 +31,16 @@ while ($row = mysqli_fetch_assoc($query)) {
 
 <div class="container">
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h2>Siswa App</h2>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="index.php">Data Siswa</a>
-        <a href="tambah.php">Tambah Data</a>
-    </div>
+    <?php include 'sidebar.php'; ?>
 
-    <!-- Content -->
-   <div class="content">
+    <div class="content">
 
-    <!-- HEADER -->
-    <div class="header">
-        <div class="header-left">
-            <h2>Dashboard</h2>
-            <p><?php echo date('l, d M Y'); ?></p>
-        </div>
+        <?php 
+        $judul = "Dashboard";
+        include 'header.php'; 
+        ?>
 
-        <div class="header-right">
-    <i class="fa-solid fa-user"></i> Admin
-</div>
-    </div>
+        <!-- isi dashboard lanjut -->
     <!-- CARD ATAS -->
     <div class="grid-4">
 
